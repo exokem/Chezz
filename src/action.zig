@@ -19,6 +19,10 @@ pub const Action = union(enum) {
 		return Action {
 			.captureAction = .{
 				.capturePosition = capturePosition,
+					.moveAction = MoveAction {
+					.fromPosition = fromPosition,
+					.toPosition = toPosition,
+				},
 			}
 		};
 	}
