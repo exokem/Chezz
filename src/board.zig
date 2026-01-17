@@ -4,6 +4,7 @@ const mem = @import("std").mem;
 const String = @import("lib.zig").String;
 const Vec2 = @import("lib.zig").Vec2;
 const Zero = @import("lib.zig").ZeroVec2;
+const Action = @import("action.zig").Action;
 
 pub const NoneColor: String = "";
 
@@ -12,7 +13,7 @@ pub const PieceVariant = struct {
 	minRange: u32 = 1,
 	maxRange: u32,
 
-	calculateMoves: ?*const fn (board: *Board, fromPosition: Vec2) []Vec2 = null,
+	calculateMoves: *const fn (board: *const Board, fromPosition: Vec2) []Action,
 };
 const Piece = struct {
 	variant: *const PieceVariant,
