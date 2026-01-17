@@ -34,18 +34,18 @@ const MoveAction = struct {
 	fromPosition: Vec2,
 	toPosition: Vec2,
 
-	fn applyTo(self: MoveAction, board: *Board) {
+	fn applyTo(self: MoveAction, board: *Board) void {
 		board.movePiece(self.fromPosition, self.toPosition);
 	}
-}
+};
 
 const CaptureAction = struct {
 	capturePosition: Vec2,
 	move: MoveAction,
 
-	fn applyTo(self: CaptureAction, board: *Board) {
+	fn applyTo(self: CaptureAction, board: *Board) void {
 		board.removePieceAt(self.capturePosition);
 		self.move.applyTo(board);
 	}
-}
+};
 
